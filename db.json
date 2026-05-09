@@ -34,6 +34,12 @@
       "email": "test@test.com",
       "password": "123456",
       "id": "Kusr5sioVDg"
+    },
+    {
+      "username": "Toni",
+      "email": "antoanasm@gmail.com",
+      "password": "20172017",
+      "id": "nNSrM8czJF0"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

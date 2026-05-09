@@ -1,6 +1,16 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+
+import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
+  const navigate = useNavigate();
+  const { authUser, isAuthenticated, logoutUser } = useAuth();
+
+  function logoutHandler() {
+    logoutUser();
+    navigate("/");
+  }
+
   return (
     <header className="navbar">
       <div className="navbar__logo">
@@ -10,8 +20,21 @@ function Navbar() {
       <nav className="navbar__links">
         <Link to="/">Home</Link>
         <Link to="/books">Books</Link>
-        <Link to="/login">Login</Link>
-        <Link to="/register">Register</Link>
+
+        {isAuthenticated ? (
+          <>
+            <Link to="/books/add">Add Book</Link>
+            <span className="navbar__user">Hello, {authUser.username}</span>
+            <button className="navbar__button" onClick={logoutHandler}>
+              Logout
+            </button>
+          </>
+        ) : (
+          <>
+            <Link to="/login">Login</Link>
+            <Link to="/register">Register</Link>
+          </>
+        )}
       </nav>
     </header>
   );

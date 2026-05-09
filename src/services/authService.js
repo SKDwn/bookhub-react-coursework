@@ -27,3 +27,24 @@ export async function getUserByEmail(email) {
   const users = await response.json();
   return users[0];
 }
+
+export async function login(email, password) {
+  const response = await fetch(`${baseUrl}?email=${email}`);
+
+  if (!response.ok) {
+    throw new Error("Login failed");
+  }
+
+  const users = await response.json();
+  const user = users[0];
+
+  if (!user) {
+    throw new Error("User with this email does not exist.");
+  }
+
+  if (user.password !== password) {
+    throw new Error("Invalid password.");
+  }
+
+  return user;
+}

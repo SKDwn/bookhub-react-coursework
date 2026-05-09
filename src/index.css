@@ -346,3 +346,20 @@ code {
 .navbar__button:hover {
   color: #93c5fd;
 }
+
+.details__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn--danger {
+  border: none;
+  background-color: #dc2626;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn--danger:hover {
+  background-color: #b91c1c;
+}

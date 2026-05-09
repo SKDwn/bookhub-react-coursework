@@ -38,3 +38,15 @@ export async function createBook(bookData) {
   const createdBook = await response.json();
   return createdBook;
 }
+
+export async function deleteBook(bookId) {
+  const response = await fetch(`${baseUrl}/${bookId}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to delete book");
+  }
+
+  return response.json();
+}

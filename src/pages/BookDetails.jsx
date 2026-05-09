@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
-import { getBookById } from "../services/bookService";
+import { deleteBook, getBookById } from "../services/bookService";
+import { useAuth } from "../context/AuthContext";
 
 function BookDetails() {
   const { bookId } = useParams();
+  const navigate = useNavigate();
+  const { authUser, isAuthenticated } = useAuth();
 
   const [book, setBook] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -22,6 +25,25 @@ function BookDetails() {
         setIsLoading(false);
       });
   }, [bookId]);
+
+  async function deleteHandler() {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${book.title}"?`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      await deleteBook(book.id);
+      navigate("/books");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  const isOwner = isAuthenticated && authUser?.id === book?.ownerId;
 
   if (isLoading) {
     return (
@@ -70,9 +92,17 @@ function BookDetails() {
 
           <p className="details__description">{book.description}</p>
 
-          <Link className="btn" to="/books">
-            Back to Books
-          </Link>
+          <div className="details__actions">
+            <Link className="btn" to="/books">
+              Back to Books
+            </Link>
+
+            {isOwner && (
+              <button className="btn btn--danger" onClick={deleteHandler}>
+                Delete
+              </button>
+            )}
+          </div>
         </div>
       </section>
     </main>

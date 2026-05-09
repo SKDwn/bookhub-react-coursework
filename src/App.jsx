@@ -1,7 +1,7 @@
-import ProtectedRoute from "./components/ProtectedRoute";
 import { Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import Home from "./pages/Home";
 import Books from "./pages/Books";
@@ -19,7 +19,16 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/books" element={<Books />} />
-        <Route path="/books/add" element={<AddBook />} />
+
+        <Route
+          path="/books/add"
+          element={
+            <ProtectedRoute>
+              <AddBook />
+            </ProtectedRoute>
+          }
+        />
+
         <Route path="/books/:bookId" element={<BookDetails />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

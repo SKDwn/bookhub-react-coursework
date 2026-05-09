@@ -8,6 +8,7 @@ import Books from "./pages/Books";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import AddBook from "./pages/AddBook";
+import EditBook from "./pages/EditBook";
 import BookDetails from "./pages/BookDetails";
 import NotFound from "./pages/NotFound";
 
@@ -25,6 +26,15 @@ function App() {
           element={
             <ProtectedRoute>
               <AddBook />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/books/:bookId/edit"
+          element={
+            <ProtectedRoute>
+              <EditBook />
             </ProtectedRoute>
           }
         />

@@ -50,3 +50,20 @@ export async function deleteBook(bookId) {
 
   return response.json();
 }
+
+export async function updateBook(bookId, bookData) {
+  const response = await fetch(`${baseUrl}/${bookId}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(bookData),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to update book");
+  }
+
+  const updatedBook = await response.json();
+  return updatedBook;
+}

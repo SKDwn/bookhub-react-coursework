@@ -98,9 +98,15 @@ function BookDetails() {
             </Link>
 
             {isOwner && (
-              <button className="btn btn--danger" onClick={deleteHandler}>
-                Delete
-              </button>
+              <>
+                <Link className="btn btn--secondary" to={`/books/${book.id}/edit`}>
+                  Edit
+                </Link>
+
+                <button className="btn btn--danger" onClick={deleteHandler}>
+                  Delete
+                </button>
+              </>
             )}
           </div>
         </div>

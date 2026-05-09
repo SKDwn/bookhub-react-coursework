@@ -5,6 +5,7 @@ import { getAllBooks } from "../services/bookService";
 
 function Books() {
   const [books, setBooks] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -20,6 +21,16 @@ function Books() {
         setIsLoading(false);
       });
   }, []);
+
+  const filteredBooks = books.filter((book) => {
+    const searchValue = searchTerm.toLowerCase();
+
+    return (
+      book.title.toLowerCase().includes(searchValue) ||
+      book.author.toLowerCase().includes(searchValue) ||
+      book.genre.toLowerCase().includes(searchValue)
+    );
+  });
 
   if (isLoading) {
     return (
@@ -52,30 +63,43 @@ function Books() {
         </Link>
       </div>
 
-      <section className="books-grid">
-        {books.map((book) => (
-          <article className="book-card" key={book.id}>
-            <img src={book.imageUrl} alt={book.title} />
+      <div className="search-box">
+        <input
+          type="text"
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+          placeholder="Search by title, author or genre..."
+        />
+      </div>
 
-            <div className="book-card__content">
-              <h2>{book.title}</h2>
-              <p>
-                <strong>Author:</strong> {book.author}
-              </p>
-              <p>
-                <strong>Genre:</strong> {book.genre}
-              </p>
-              <p>
-                <strong>Year:</strong> {book.year}
-              </p>
+      {filteredBooks.length > 0 ? (
+        <section className="books-grid">
+          {filteredBooks.map((book) => (
+            <article className="book-card" key={book.id}>
+              <img src={book.imageUrl} alt={book.title} />
 
-              <Link className="btn btn--secondary" to={`/books/${book.id}`}>
-                Details
-              </Link>
-            </div>
-          </article>
-        ))}
-      </section>
+              <div className="book-card__content">
+                <h2>{book.title}</h2>
+                <p>
+                  <strong>Author:</strong> {book.author}
+                </p>
+                <p>
+                  <strong>Genre:</strong> {book.genre}
+                </p>
+                <p>
+                  <strong>Year:</strong> {book.year}
+                </p>
+
+                <Link className="btn btn--secondary" to={`/books/${book.id}`}>
+                  Details
+                </Link>
+              </div>
+            </article>
+          ))}
+        </section>
+      ) : (
+        <p className="empty-message">No books found.</p>
+      )}
     </main>
   );
 }

@@ -1,9 +1,30 @@
+import { Routes, Route } from "react-router-dom";
+
+import Navbar from "./components/Navbar";
+
+import Home from "./pages/Home";
+import Books from "./pages/Books";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import AddBook from "./pages/AddBook";
+import BookDetails from "./pages/BookDetails";
+import NotFound from "./pages/NotFound";
+
 function App() {
   return (
-    <div>
-      <h1>BookHub</h1>
-      <p>React JS Course Project</p>
-    </div>
+    <>
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/books" element={<Books />} />
+        <Route path="/books/add" element={<AddBook />} />
+        <Route path="/books/:bookId" element={<BookDetails />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 }
 

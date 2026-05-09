@@ -26,6 +26,16 @@
       "year": 2008,
       "description": "A book about writing readable, maintainable and professional code.",
       "imageUrl": "https://m.media-amazon.com/images/I/41xShlnTZTL._SY445_SX342_.jpg"
+    },
+    {
+      "title": "Deep Work",
+      "author": "Cal Newport",
+      "genre": "Productivity",
+      "year": 2016,
+      "imageUrl": "https://m.media-amazon.com/images/I/71g2ednj0JL._UF1000,1000_QL80_.jpg",
+      "description": "A book about focused work in a distracted world.",
+      "ownerId": "nNSrM8czJF0",
+      "id": "N3k4QmFD8_c"
     }
   ],
   "users": [

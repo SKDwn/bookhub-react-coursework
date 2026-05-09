@@ -21,3 +21,20 @@ export async function getBookById(bookId) {
   const book = await response.json();
   return book;
 }
+
+export async function createBook(bookData) {
+  const response = await fetch(baseUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(bookData),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to create book");
+  }
+
+  const createdBook = await response.json();
+  return createdBook;
+}

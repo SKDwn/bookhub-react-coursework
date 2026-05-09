@@ -174,3 +174,54 @@ code {
   border-radius: 8px;
   font-weight: bold;
 }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.book-card {
+  overflow: hidden;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.book-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  background-color: #e5e7eb;
+}
+
+.book-card__content {
+  padding: 20px;
+}
+
+.book-card__content h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+
+.book-card__content p {
+  margin: 8px 0;
+}
+
+.btn--secondary {
+  background-color: #1f2937;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: bold;
+}

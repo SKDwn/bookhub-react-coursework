@@ -1,0 +1,23 @@
+const baseUrl = "http://localhost:3000/books";
+
+export async function getAllBooks() {
+  const response = await fetch(baseUrl);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch books");
+  }
+
+  const books = await response.json();
+  return books;
+}
+
+export async function getBookById(bookId) {
+  const response = await fetch(`${baseUrl}/${bookId}`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch book");
+  }
+
+  const book = await response.json();
+  return book;
+}

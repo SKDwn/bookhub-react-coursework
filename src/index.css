@@ -469,3 +469,32 @@ textarea::placeholder {
 .page p {
   color: #4b5563;
 }
+
+.about-card {
+  padding: 36px;
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.about-card h1 {
+  margin-top: 0;
+  color: #111827;
+  font-size: 40px;
+}
+
+.about-card h2 {
+  margin-top: 28px;
+  color: #1f2937;
+}
+
+.about-card p,
+.about-card li {
+  color: #4b5563;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.about-card ul {
+  padding-left: 24px;
+}

@@ -19,6 +19,7 @@ function Navbar() {
 
       <nav className="navbar__links">
         <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
         <Link to="/books">Books</Link>
 
         {isAuthenticated ? (

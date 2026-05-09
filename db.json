@@ -28,5 +28,13 @@
       "imageUrl": "https://m.media-amazon.com/images/I/41xShlnTZTL._SY445_SX342_.jpg"
     }
   ],
-  "users": []
+  "users": [
+    {
+      "username": "testuser",
+      "email": "test@test.com",
+      "password": "123456",
+      "id": "Kusr5sioVDg"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
